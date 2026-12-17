@@ -46,10 +46,10 @@ export default async function handler(req, res) {
       "fiat": "VES",
       "page": 1,
       "rows": 5, // primero 5 ads de p2p 
-      "tradeType": "SELL",
+      "tradeType": "BUY",
       "asset": "USDT",
       "countries": [],
-      "payTypes": [],
+      "payTypes": ["PagoMovil"],
       "publisherType": null
     };
 
