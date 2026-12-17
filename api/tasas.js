@@ -32,7 +32,7 @@ export default async function handler(req, res) {
 
      
     const extraerTasa = (selector) => {
-      const texto = $(selector).text().trim().replace(',', '.');
+      const texto = $(selector).text().trim().replace(/\./g, '').replace(',', '.');
       return parseFloat(texto);
     };
 
