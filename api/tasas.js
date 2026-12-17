@@ -45,12 +45,12 @@ export default async function handler(req, res) {
     const binancePayload = {
       "fiat": "VES",
       "page": 1,
-      "rows": 5, // primero 5 ads de p2p 
-      "tradeType": "BUY",
+      "rows": 5, // primeros 5 ads de p2p 
+      "tradeType": "Sell", // Para obtener el precio al que te venden USDT's
       "asset": "USDT",
       "countries": [],
       "payTypes": ["PagoMovil"],
-      "publisherType": null
+      "publisherType": "merchant" // Solo comerciantes, para evitar anuncios de usuarios comunes
     };
 
     const binanceResponse = await axios.post(
