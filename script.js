@@ -128,6 +128,18 @@ function manejarEntrada(e) {
   actualizarDesdeInput(input.id);
 }
 
+function sincronizarCantidadRapida(inputId) {
+  const selector = document.querySelector(`.quick-amount-select[data-input="${inputId}"]`);
+  const inputActual = document.getElementById(inputId);
+  if (!selector || !inputActual) return;
+
+  const valorActual = parseValorFormateado(inputActual.value);
+  const opcion = Array.from(selector.options).find(
+    (option) => option.value !== '' && Number(option.value) === valorActual
+  );
+  selector.value = opcion ? opcion.value : '';
+}
+
 function actualizarDesdeInput(inputId) {
   const inputActual = document.getElementById(inputId);
   if (!inputActual) return;
@@ -160,6 +172,10 @@ function actualizarDesdeInput(inputId) {
   if (inputId !== 'usdt-input' && inputUsdt && tasas.usdt > 0) {
     inputUsdt.value = escribirFormateado(ves / tasas.usdt);
   }
+
+  [inputUsd, inputEur, inputUsdt].forEach((input) => {
+    if (input) sincronizarCantidadRapida(input.id);
+  });
 }
 
 function ajustarCantidad(inputId, cambio) {
@@ -333,6 +349,10 @@ function inicializarCalculadora() {
   if (inputVes) inputVes.value = escribirFormateado(valorBaseVes);
   if (inputEur && tasas.eurBcv > 0) inputEur.value = escribirFormateado(valorBaseVes / tasas.eurBcv);
   if (inputUsdt && tasas.usdt > 0) inputUsdt.value = escribirFormateado(valorBaseVes / tasas.usdt);
+
+  [inputUsd, inputEur, inputUsdt].forEach((input) => {
+    if (input) sincronizarCantidadRapida(input.id);
+  });
 }
 
 function habilitarInputs() {
@@ -372,6 +392,17 @@ function habilitarInputs() {
     });
   });
 
+  document.querySelectorAll('.quick-amount-select').forEach((selector) => {
+    selector.addEventListener('change', () => {
+      const inputId = selector.dataset.input;
+      const inputActual = document.getElementById(inputId);
+      if (!inputActual || selector.value === '') return;
+
+      inputActual.value = escribirFormateado(Number(selector.value));
+      actualizarDesdeInput(inputId);
+    });
+  });
+
  
   if (refreshBtn) {
     refreshBtn.addEventListener('click', async () => {
@@ -388,4 +419,23 @@ function habilitarInputs() {
   }
 }
 
+function habilitarTarjetasDesplegables() {
+  document.querySelectorAll('.tile-toggle-btn').forEach((button) => {
+    button.addEventListener('click', () => {
+      const tile = button.closest('.currency-tile');
+      if (!tile) return;
+
+      const collapsed = tile.classList.toggle('currency-tile--collapsed');
+      const bodyId = button.getAttribute('aria-controls');
+      const body = bodyId ? document.getElementById(bodyId) : null;
+      const label = tile.id === 'tile-ves' ? 'Bolívares' : tile.id.replace('tile-', '').toUpperCase();
+
+      button.setAttribute('aria-expanded', String(!collapsed));
+      button.setAttribute('aria-label', `${collapsed ? 'Expandir' : 'Contraer'} ${label}`);
+      if (body) body.setAttribute('aria-hidden', String(collapsed));
+    });
+  });
+}
+
+habilitarTarjetasDesplegables();
 obtenerTasas();

@@ -67,15 +67,20 @@ body {
 
 
 .app-header {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   margin-bottom: 1.5rem;
   padding: 0 0.25rem;
 }
 
+.brand {
+  text-align: center;
+}
+
 .brand-title {
-  font-family: 'Comfortaa', cursive, sans-serif;
+  font-family: 'Outfit', 'Inter', sans-serif;
   font-size: 1.65rem;
   font-weight: 700;
   color: #ffffff;
@@ -98,6 +103,8 @@ body {
 }
 
 .refresh-btn {
+  position: absolute;
+  right: 0.25rem;
   width: 40px;
   height: 40px;
   border-radius: 12px;
@@ -156,13 +163,16 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.4rem;
   margin-bottom: 0.75rem;
+  user-select: none;
 }
 
 .currency-tile__label-group {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  min-width: 0;
+  gap: 0.45rem;
 }
 
 .currency-pill {
@@ -187,19 +197,27 @@ body {
 }
 
 .currency-name {
-  font-size: 0.95rem;
+  font-size: 0.85rem;
+  line-height: 1.2;
   font-weight: 600;
   color: var(--text);
-  cursor: pointer;
+}
+
+.currency-tile__header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
 }
 
 .currency-tile__rate {
-  font-size: 0.8rem;
+  font-size: 0.7rem;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
   background: rgba(255, 255, 255, 0.04);
-  padding: 0.2rem 0.5rem;
+  padding: 0.18rem 0.4rem;
   border-radius: 6px;
+  white-space: nowrap;
 }
 
 .currency-tile__rate--ves {
@@ -215,8 +233,15 @@ body {
   background: var(--surface-inner);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 14px;
-  padding: 0.35rem 0.65rem 0.35rem 0.85rem;
+  padding: 0.4rem 0.55rem 0.4rem 0.9rem;
   transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.currency-tile__input-box .icon-btn--copy {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  flex-shrink: 0;
 }
 
 .currency-tile:focus-within .currency-tile__input-box {
@@ -260,6 +285,111 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
+}
+
+.currency-tile__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.stepper-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.stepper-group .icon-btn {
+  width: 40px;
+  height: 36px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+}
+
+.stepper-group .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.toolbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.quick-amount-select {
+  height: 40px;
+  padding: 0 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.quick-amount-select:hover {
+  background: var(--surface-hover);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.quick-amount-select option {
+  background: #14161f;
+  color: var(--text);
+}
+
+.toolbar-right .icon-btn--reset {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+}
+
+.tile-toggle-btn {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.tile-toggle-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.tile-toggle-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  transition: transform 0.2s ease;
+}
+
+.currency-tile--collapsed .currency-tile__header {
+  margin-bottom: 0;
+}
+
+.currency-tile--collapsed .tile-toggle-btn svg {
+  transform: rotate(-90deg);
+}
+
+.currency-tile--collapsed .currency-tile__body {
+  display: none;
 }
 
 .icon-btn {
